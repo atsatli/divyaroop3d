@@ -196,9 +196,8 @@
     </div>
   </section>
 
-  <!-- STACKED DEPARTMENTS (2 ITEMS EACH + VIEW MORE) -->
+  <!-- STACKED DEPARTMENTS -->
   <section id="departments" class="py-12 sm:py-16 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 space-y-16">
-    <!-- 1. GODS (STL) -->
     <div id="dept-gods" class="space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -216,7 +215,6 @@
       </div>
     </div>
 
-    <!-- 2. CHARACTERS -->
     <div id="dept-characters" class="pt-10 border-t border-charcoalLine space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -234,7 +232,6 @@
       </div>
     </div>
 
-    <!-- 3. GIFT ITEMS -->
     <div id="dept-gifts" class="pt-10 border-t border-charcoalLine space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -252,7 +249,6 @@
       </div>
     </div>
 
-    <!-- 4. KEYCHAINS -->
     <div id="dept-keychains" class="pt-10 border-t border-charcoalLine space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -270,7 +266,6 @@
       </div>
     </div>
 
-    <!-- 5. CUSTOMIZE ANYTHING -->
     <div id="dept-customize" class="pt-14 pb-6 border-t border-charcoalLine">
       <div class="w-full">
         <div class="mb-10 space-y-3">
@@ -297,12 +292,6 @@
               <span id="custom-file-name">No image selected yet</span>
               <button type="button" id="custom-clear-btn" onclick="clearCustomImage()" class="hidden text-red-400 hover:underline">Remove</button>
             </div>
-            <div class="p-4 rounded-2xl bg-obsidianSoft border border-charcoalLine text-xs text-[#9CA3AF] space-y-1.5">
-              <div class="font-bold text-gold uppercase tracking-wider text-[10px]">How It Works</div>
-              <p>1. Upload your photo or sketch and choose your item details.</p>
-              <p>2. Send your brief on WhatsApp and attach the image there for high-res sculpting.</p>
-              <p>3. We share a 3D preview &amp; quote before printing or delivering your STL.</p>
-            </div>
           </div>
 
           <div class="lg:col-span-7">
@@ -316,77 +305,23 @@
                   <label class="block text-xs text-[#9CA3AF] mb-1">WhatsApp Number * (Code + 10 Digits)</label>
                   <div class="flex gap-2">
                     <select id="cust-code" required class="w-32 px-2 py-2.5 rounded-xl bg-obsidian border border-charcoalLine text-white text-xs focus:outline-none focus:border-saffron">
-                      <option value="">Code</option>
                       <option value="+91" selected>🇮🇳 +91 (India)</option>
                       <option value="+1">🇺🇸 +1 (US/CA)</option>
                       <option value="+44">🇬🇧 +44 (UK)</option>
                       <option value="+971">🇦🇪 +971 (UAE)</option>
-                      <option value="+61">🇦🇺 +61 (AU)</option>
-                      <option value="+65">🇸🇬 +65 (SG)</option>
-                      <option value="+49">🇩🇪 +49 (DE)</option>
                     </select>
-                    <input id="cust-wa" type="tel" inputmode="numeric" maxlength="10" required oninput="sanitizePhoneInput(this)" placeholder="9876543210" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-charcoalLine text-white focus:outline-none focus:border-saffron" />
+                    <input id="cust-wa" type="tel" inputmode="numeric" maxlength="10" required oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="9876543210" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-charcoalLine text-white focus:outline-none focus:border-saffron" />
                   </div>
                 </div>
               </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs text-[#9CA3AF] mb-1">What Do You Want Made? *</label>
-                  <select id="cust-type" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-charcoalLine text-white focus:outline-none focus:border-saffron">
-                    <option>Custom Deity / Idol Sculpture</option>
-                    <option>Custom Character / Action Figure</option>
-                    <option>Custom Gift Item / Desk Decor</option>
-                    <option>Custom Name / Logo Keychain</option>
-                    <option>Custom Business Sign / QR Stand</option>
-                    <option>Custom STL File Only (Digital)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs text-[#9CA3AF] mb-1">Preferred Size / Height</label>
-                  <select id="cust-size" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-charcoalLine text-white focus:outline-none focus:border-saffron">
-                    <option>Keychain (~2–3 inch)</option>
-                    <option>4 Inch Mini</option>
-                    <option selected>6 Inch Desk Scale</option>
-                    <option>8 Inch Collector Scale</option>
-                    <option>12 Inch Master Scale</option>
-                    <option>Digital STL Only (Scalable)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs text-[#9CA3AF] mb-1">Finish / Material</label>
-                  <select id="cust-finish" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-charcoalLine text-white focus:outline-none focus:border-saffron">
-                    <option>Hand-Painted Full Color</option>
-                    <option>Antique Bronze / Metallic Gold</option>
-                    <option>Matte Black &amp; Gold</option>
-                    <option>Raw Grey Resin Print</option>
-                    <option>Digital STL File Only</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs text-[#9CA3AF] mb-1">Quantity</label>
-                  <input id="cust-qty" type="number" min="1" value="1" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-charcoalLine text-white focus:outline-none focus:border-saffron" />
-                </div>
-              </div>
-
               <div>
                 <label class="block text-xs text-[#9CA3AF] mb-1">Describe Your Idea / Text / Details *</label>
-                <textarea id="cust-notes" rows="4" required placeholder="Example: Make this logo into a matte black & gold keychain, or sculpt this photo as a 6-inch bronze desk statue..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-charcoalLine text-white focus:outline-none focus:border-saffron"></textarea>
+                <textarea id="cust-notes" rows="4" required placeholder="Example: Make this logo into a matte black & gold keychain..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-charcoalLine text-white focus:outline-none focus:border-saffron"></textarea>
               </div>
-
-              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian border border-charcoalLine text-xs text-[#D1D5DB] cursor-pointer">
-                <input id="cust-terms" type="checkbox" required class="mt-0.5 accent-orange-500" />
-                <span>I confirm my WhatsApp number is correct and agree to the <strong class="text-white">DIVYAROOP 3D Terms &amp; Conditions</strong>.</span>
-              </label>
-
               <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-saffron to-saffronDeep text-obsidian font-bold text-sm shadow-lg shadow-saffron/25 hover:brightness-110 flex items-center justify-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span>Send Custom Request on WhatsApp</span>
               </button>
-              <p class="text-[11px] text-[#9CA3AF] text-center">Note: Image preview stays in your browser for privacy. Once WhatsApp opens, please attach your uploaded image to the chat.</p>
             </form>
             <div id="custom-success-box" class="hidden mt-4 p-5 rounded-2xl bg-charcoal border border-saffron text-sm space-y-2"></div>
           </div>
@@ -395,59 +330,25 @@
     </div>
   </section>
 
-  <!-- LICENSING COMPARISON TABLE -->
-  <section id="licensing" class="py-16 sm:py-20 bg-obsidianSoft border-y border-red-900/40 relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-b from-red-950/15 via-transparent to-transparent pointer-events-none"></div>
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-4xl mx-auto mb-10 space-y-2.5">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-xs font-bold uppercase tracking-[0.2em]">
-          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
-          <span>Strict IP Protection &amp; Legal Terms</span>
-        </span>
+  <!-- LICENSING SECTION -->
+  <section id="licensing" class="py-16 sm:py-20 bg-obsidianSoft border-y border-red-900/40">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="text-center max-w-4xl mx-auto space-y-2">
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Personal vs. Commercial Merchant License</h2>
-        <p class="text-sm text-[#9CA3AF]">Applies to all digital 16K STL files in Gods &amp; Characters departments. <strong class="text-red-400">Unauthorized reselling, sharing, or piracy is a punishable legal offense.</strong></p>
+        <p class="text-sm text-[#9CA3AF]">Applies to all digital 16K STL files in Gods &amp; Characters departments.</p>
       </div>
-
-      <div class="mb-8 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-red-950/60 via-[#1B1112] to-obsidian border border-red-500/50 shadow-2xl shadow-red-950/40 flex flex-col sm:flex-row items-start gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/50 text-red-400 flex items-center justify-center shrink-0">
-          <i data-lucide="gavel" class="w-6 h-6"></i>
-        </div>
-        <div class="space-y-1.5">
-          <div class="text-xs font-extrabold uppercase tracking-[0.18em] text-red-400">Legal Notice &amp; Anti-Piracy Warning</div>
-          <p class="text-sm text-[#F3F4F6] leading-relaxed font-medium">
-            All <strong>DIVYAROOP 3D</strong> digital STL files, keyed assemblies, and renders are protected intellectual property under the <strong>Indian Copyright Act, 1957</strong> and international copyright treaties. <strong>Reselling, leaking, trading, re-uploading, or sharing any STL file—in part or in full—without written authorization will result in immediate legal action.</strong>
-          </p>
-          <p class="text-xs text-red-300/90 leading-relaxed">
-            Violators face <strong>permanent license revocation</strong>, <strong>DMCA &amp; platform takedown strikes</strong>, <strong>blacklisting</strong>, and <strong>formal civil &amp; criminal proceedings</strong> for statutory damages and legal cost recovery under the jurisdiction of <strong>Pune, Maharashtra, India</strong>.
-          </p>
-        </div>
-      </div>
-
-      <div class="overflow-x-auto rounded-3xl border border-charcoalLine bg-charcoal shadow-2xl">
+      <div class="overflow-x-auto rounded-3xl border border-charcoalLine bg-charcoal">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-charcoalLine bg-obsidian">
-              <th class="p-4 sm:p-5 text-[#9CA3AF] font-semibold">Usage Right / Permission</th>
-              <th class="p-4 sm:p-5 text-white font-bold">Personal Use License</th>
-              <th class="p-4 sm:p-5 text-saffron font-bold">Commercial Merchant License</th>
+              <th class="p-4 text-[#9CA3AF]">Usage Right</th>
+              <th class="p-4 text-white">Personal Use (₹7,000)</th>
+              <th class="p-4 text-saffron">Commercial Merchant (₹1,20,000)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-charcoalLine text-[#D1D5DB]">
-            <tr>
-              <td class="p-4 sm:p-5 font-medium text-white">Print for Home Mandir &amp; Personal Gifts</td>
-              <td class="p-4 sm:p-5 text-emerald-400 font-semibold">✓ Allowed (Unlimited)</td>
-              <td class="p-4 sm:p-5 text-emerald-400 font-semibold">✓ Allowed (Unlimited)</td>
-            </tr>
-            <tr>
-              <td class="p-4 sm:p-5 font-medium text-white">Sell Physical 3D-Printed &amp; Painted Models</td>
-              <td class="p-4 sm:p-5 text-red-400 font-semibold">✕ Strictly Prohibited (Actionable)</td>
-              <td class="p-4 sm:p-5 text-emerald-400 font-semibold">✓ Allowed (Lifetime Physical Rights)</td>
-            </tr>
-            <tr>
-              <td class="p-4 sm:p-5 font-medium text-white">Resell, Share, Leak, or Re-Upload Digital STL Files</td>
-              <td class="p-4 sm:p-5 text-red-400 font-bold">✕ ILLEGAL — Legal Action</td>
-              <td class="p-4 sm:p-5 text-red-400 font-bold">✕ ILLEGAL — Legal Action</td>
-            </tr>
+            <tr><td class="p-4 text-white">Home Mandir &amp; Personal Gifts</td><td class="p-4 text-emerald-400">✓ Allowed</td><td class="p-4 text-emerald-400">✓ Allowed</td></tr>
+            <tr><td class="p-4 text-white">Sell Physical 3D-Printed Models</td><td class="p-4 text-red-400">✕ Prohibited</td><td class="p-4 text-emerald-400">✓ Allowed</td></tr>
           </tbody>
         </table>
       </div>
@@ -457,99 +358,144 @@
   <!-- FOOTER -->
   <footer class="bg-[#060709] border-t border-charcoalLine py-12 px-4 mt-auto">
     <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#9CA3AF]">
-      <div class="space-y-2.5">
-        <div class="font-display text-2xl font-bold text-white">DIVYAROOP <span class="text-saffron">3D</span></div>
-        <p class="text-gold font-medium">Devotion in Every Detail • From Divine Imagination to Reality</p>
-        <p>Pune, Maharashtra, India • 16K STLs, Gifts, Keychains &amp; Custom 3D Printing.</p>
-      </div>
       <div class="space-y-2">
-        <div class="font-bold uppercase tracking-wider text-saffron">Departments</div>
-        <div class="flex flex-wrap gap-x-4 gap-y-2">
-          <button type="button" onclick="jumpToDepartment('gods')" class="hover:text-white">Gods STL Files &amp; Statues</button>
-          <button type="button" onclick="jumpToDepartment('characters')" class="hover:text-white">Characters</button>
-          <button type="button" onclick="jumpToDepartment('gifts')" class="hover:text-white">Gift Items</button>
-          <button type="button" onclick="jumpToDepartment('keychains')" class="hover:text-white">Keychains</button>
-          <button type="button" onclick="jumpToDepartment('customize')" class="hover:text-gold">Customize</button>
-          <button type="button" onclick="openCustomerModal()" class="hover:text-saffron">My Account</button>
-        </div>
+        <div class="font-display text-2xl font-bold text-white">DIVYAROOP <span class="text-saffron">3D</span></div>
+        <p>Pune, Maharashtra, India • 16K STLs, Gifts, Keychains &amp; Custom 3D Printing.</p>
       </div>
       <div class="space-y-1.5">
         <div class="font-bold uppercase tracking-wider text-saffron">Studio Contact</div>
-        <p>WhatsApp: <a id="footer-wa" href="https://wa.me/919579128108" target="_blank" rel="noopener noreferrer" class="text-[#E5E7EB] hover:text-saffron transition-colors">+91 9579128108</a></p>
-        <p>Instagram: <a id="footer-ig" href="https://www.instagram.com/divyaroop3d?lqvp=ZWp1ZGhzZjRpOGI1" target="_blank" rel="noopener noreferrer" class="text-[#E5E7EB] hover:text-saffron transition-colors">@divyaroop3d</a></p>
-        <p>Facebook: <a id="footer-fb" href="https://www.facebook.com/share/1GeFo6b6cY/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-[#E5E7EB] hover:text-saffron transition-colors">DIVYAROOP 3D</a></p>
-        <p>Email: <a id="footer-email" href="mailto:divyaroop3d@gmail.com" class="text-[#E5E7EB] hover:text-saffron transition-colors">divyaroop3d@gmail.com</a></p>
+        <p>WhatsApp: <a id="footer-wa" href="https://wa.me/919579128108" target="_blank" rel="noopener noreferrer" class="text-[#E5E7EB] hover:text-saffron">+91 9579128108</a></p>
+        <p>Email: <a id="footer-email" href="mailto:divyaroop3d@gmail.com" class="text-[#E5E7EB] hover:text-saffron">divyaroop3d@gmail.com</a></p>
       </div>
-    </div>
-    <div class="max-w-[1600px] mx-auto mt-8 pt-6 border-t border-charcoalLine text-center text-[11px] text-[#6B7280]">
-      &copy; 2026 DIVYAROOP 3D. All Rights Reserved.
     </div>
   </footer>
 
-  <!-- MODALS & DRAWER (unchanged structure) -->
-  <div id="product-modal" onclick="closeProductModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-1 sm:p-3 bg-black/90 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="w-full max-w-[96vw] max-h-[96vh] overflow-y-auto rounded-3xl bg-charcoal border border-saffron/50 shadow-2xl relative">
-      <button type="button" onclick="closeProductModal()" aria-label="Close modal" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-obsidian/90 border border-charcoalLine hover:border-saffron text-white flex items-center justify-center shadow-lg">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <div id="product-modal-body" class="p-3 sm:p-6"></div>
+  <!-- MODALS & DRAWERS -->
+  <div id="product-modal" onclick="closeProductModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-2 bg-black/90">
+    <div onclick="event.stopPropagation()" class="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-charcoal border border-saffron/50 p-6 relative">
+      <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian text-white flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <div id="product-modal-body"></div>
     </div>
   </div>
-
-  <div id="cart-drawer" onclick="closeCartDrawer()" class="fixed inset-0 z-50 hidden justify-end bg-black/80 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="w-full max-w-md bg-obsidianSoft h-full border-l border-charcoalLine flex flex-col justify-between p-5 sm:p-6 shadow-2xl">
+  <div id="cart-drawer" onclick="closeCartDrawer()" class="fixed inset-0 z-50 hidden justify-end bg-black/80">
+    <div onclick="event.stopPropagation()" class="w-full max-w-md bg-obsidianSoft h-full border-l border-charcoalLine p-6 flex flex-col justify-between">
       <div class="flex items-center justify-between pb-4 border-b border-charcoalLine">
-        <div>
-          <h2 class="font-display text-2xl font-bold text-white">Your Studio Bag</h2>
-          <p class="text-[11px] text-[#9CA3AF]">STLs • Gifts • Keychains</p>
-        </div>
-        <button type="button" onclick="closeCartDrawer()" class="p-2 rounded-xl bg-charcoal text-white hover:text-saffron">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <h2 class="font-display text-2xl font-bold text-white">Your Studio Bag</h2>
+        <button type="button" onclick="closeCartDrawer()" class="p-2 rounded-xl bg-charcoal text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="cart-items-container" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
-      <div id="cart-footer-container" class="pt-4 border-t border-charcoalLine space-y-3"></div>
+      <div id="cart-footer-container" class="pt-4 border-t border-charcoalLine"></div>
     </div>
   </div>
-
-  <div id="customer-modal" onclick="closeCustomerModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-charcoal border border-saffron/50 p-5 sm:p-8 shadow-2xl relative">
-      <div class="flex items-center justify-between pb-4 mb-5 border-b border-charcoalLine">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Customer Portal</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">My Account &amp; Orders</h2>
-        </div>
-        <button type="button" onclick="closeCustomerModal()" class="p-2 rounded-xl bg-obsidian text-white hover:text-saffron">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div id="customer-modal-body"></div>
+  <div id="customer-modal" onclick="closeCustomerModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85">
+    <div onclick="event.stopPropagation()" class="w-full max-w-xl rounded-3xl bg-charcoal border border-saffron/50 p-6 relative">
+      <button type="button" onclick="closeCustomerModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian text-white flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <h2 class="font-display text-2xl font-bold text-white mb-2">Customer Account</h2>
+      <p class="text-xs text-[#9CA3AF]">Orders and profile are stored locally in your browser.</p>
     </div>
   </div>
-
-  <div id="admin-modal" onclick="closeAdminModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm">
-    <div onclick="event.stopPropagation()" class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-charcoal border border-gold/50 p-5 sm:p-8 shadow-2xl relative">
-      <div class="flex items-center justify-between pb-4 mb-5 border-b border-charcoalLine">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Studio Control Panel</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">DIVYAROOP 3D Admin</h2>
-        </div>
-        <button type="button" onclick="closeAdminModal()" class="p-2 rounded-xl bg-obsidian text-white hover:text-saffron">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div id="admin-modal-body"></div>
+  <div id="admin-modal" onclick="closeAdminModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85">
+    <div onclick="event.stopPropagation()" class="w-full max-w-xl rounded-3xl bg-charcoal border border-gold/50 p-6 relative">
+      <button type="button" onclick="closeAdminModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian text-white flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <h2 class="font-display text-2xl font-bold text-white mb-2">DIVYAROOP 3D Admin</h2>
+      <p class="text-xs text-[#9CA3AF]">Use GTM (`GTM-KQ3D7R4R`) and GA4 (`G-40KLFC6CY4`) for analytics.</p>
     </div>
   </div>
-
-  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2 px-4 py-3 rounded-2xl bg-charcoal border border-saffron text-xs font-semibold text-white shadow-2xl">
-    <i data-lucide="check-circle" class="w-4 h-4 text-saffron"></i>
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2 px-4 py-3 rounded-2xl bg-charcoal border border-saffron text-xs font-semibold text-white">
     <span id="toast-msg"></span>
   </div>
 
   <script>
-    // Keep your existing catalog, modal, cart, admin, and customer portal JS intact.
-    // Remember to configure your GA4 tag (G-40KLFC6CY4) inside GTM container GTM-KQ3D7R4R and click Submit -> Publish.
+    const ITEMS = [
+      { id: 'stl-mahakali', department: 'gods', isSTL: true, name: 'Shri Mahakali (Kali Maa)', hindi: 'श्री महाकाली', category: 'Devi', zipSize: '690 MB', partsCount: 7, personalPrice: 7000, commercialPrice: 120000, image: 'images/kali-hero.png', gallery: ['images/kali-hero.png','images/kali-color-3view.png','images/kali-stl-3view.png','images/kali-height.png'], description: '16K MSLA master sculpture with multi-part keying.' },
+      { id: 'stl-ganesh', department: 'gods', isSTL: true, name: 'Shri Vighnaharta Ganesh', hindi: 'श्री सिद्धिविनायक गणेश', category: 'Shiva Family', zipSize: '560 MB', partsCount: 6, personalPrice: 7000, commercialPrice: 120000, image: 'images/ganesh-hero.png', gallery: ['images/ganesh-hero.png','images/ganesh-color-3view.png'], description: 'Ornate peacock prabhavali arch Ganesh STL.' },
+      { id: 'stl-shivaji-maharaj', department: 'characters', isSTL: true, name: 'Chhatrapati Shivaji Maharaj', hindi: 'छत्रपती शिवाजी महाराज', category: 'Maratha Warriors', zipSize: '640 MB', partsCount: 7, personalPrice: 7000, commercialPrice: 120000, image: 'images/shivaji-hero.png', gallery: ['images/shivaji-hero.png','images/shivaji-color-3view.png'], description: 'Royal Maratha sculpture with Bhavani sword.' },
+      { id: 'stl-bhagat-singh', department: 'characters', isSTL: true, name: 'Shaheed Bhagat Singh', hindi: 'शहीद भगत सिंह', category: 'Freedom Icons', zipSize: '495 MB', partsCount: 5, personalPrice: 7000, commercialPrice: 120000, image: 'images/bhagat-singh-hero.png', gallery: ['images/bhagat-singh-hero.png'], description: 'Collector bust engineered for bronze-patina finishing.' },
+      { id: 'gift-bull-bear', department: 'gifts', isSTL: false, name: 'Bull vs Bear Sculpture (6" Bronze)', hindi: 'बुल व्हर्सेस बेअर', category: 'Corporate', size: '6 Inch', finish: 'Antique Bronze', price: 7000, image: 'images/gift-bull-bear-bronze.png', gallery: ['images/gift-bull-bear-bronze.png','images/gift-bull-bear-black-gold.png'], description: '6-inch bronze-finish desk collectible for traders.' },
+      { id: 'gift-qr-stand', department: 'gifts', isSTL: false, name: 'Custom QR Code Desk Stand', hindi: 'क्यूआर कोड स्टँड', category: 'Signage', size: '5 × 7 Inch', finish: 'Matte Black & Gold', price: 1499, image: 'images/gift-qr-stand-saffron-gold.png', gallery: ['images/gift-qr-stand-saffron-gold.png','images/gift-qr-stand.png'], description: 'Countertop stand with QR panel and brand logo.' },
+      { id: 'kc-om-trishul', department: 'keychains', isSTL: false, name: 'Om & Trishul Keychain', hindi: 'ॐ त्रिशूल कीचेन', category: 'Devotional', size: 'Free Size', finish: 'Black & Gold', price: 249, image: 'images/keychain-om-mandala.png', gallery: ['images/keychain-om-mandala.png'], description: 'Raised-relief Om and Trishul medallion keychain.' },
+      { id: 'kc-custom-name', department: 'keychains', isSTL: false, name: 'Custom 3D Name Keychain', hindi: 'कस्टम नाव कीचेन', category: 'Personalized', size: 'Free Size', finish: 'Dual-Color', price: 249, image: 'images/keychain-nameplate.png', gallery: ['images/keychain-nameplate.png'], description: 'Personalized two-tone keychain.' }
+    ];
+    const expanded = { gods: false, characters: false, gifts: false, keychains: false };
+    let cart = [];
+    const fmtINR = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
+    const jumpToDepartment = d => document.getElementById(`dept-${d}`)?.scrollIntoView({ behavior: 'smooth' });
+    const toggleDeptExpand = d => { expanded[d] = !expanded[d]; renderDept(d); };
+    const showToast = m => { const b = document.getElementById('toast'); document.getElementById('toast-msg').textContent = m; b.classList.remove('hidden'); b.classList.add('flex'); setTimeout(() => { b.classList.add('hidden'); b.classList.remove('flex'); }, 2400); };
+
+    function renderDept(dept) {
+      const list = ITEMS.filter(i => i.department === dept);
+      const visible = expanded[dept] ? list : list.slice(0, 2);
+      const grid = document.getElementById(`grid-${dept}`);
+      grid.innerHTML = visible.map(d => `
+        <article class="rounded-3xl bg-charcoal border border-charcoalLine hover:border-saffron/70 overflow-hidden flex flex-col justify-between arch-glow">
+          <div>
+            <div onclick="openProductModal('${d.id}')" class="aspect-video bg-obsidian overflow-hidden cursor-pointer">
+              <img src="${d.image}" alt="${d.name}" class="w-full h-full object-contain shader-dark-resin" />
+            </div>
+            <div class="p-5 space-y-1.5">
+              <div class="text-[11px] text-gold font-devanagari">${d.hindi || ''}</div>
+              <h3 onclick="openProductModal('${d.id}')" class="font-display text-2xl font-bold text-white cursor-pointer hover:text-saffron">${d.name}</h3>
+              <p class="text-xs text-[#9CA3AF]">${d.description}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-charcoalLine flex items-center justify-between">
+            <span class="text-sm font-bold text-white">${d.isSTL ? `${fmtINR(d.personalPrice)} STL` : fmtINR(d.price)}</span>
+            <button type="button" onclick="openProductModal('${d.id}')" class="px-4 py-2 rounded-xl bg-saffron text-obsidian text-xs font-bold">Inspect</button>
+          </div>
+        </article>
+      `).join('');
+      const btn = document.getElementById(`toggle-${dept}`);
+      if (btn) btn.classList.toggle('hidden', list.length <= 2);
+      lucide.createIcons();
+    }
+
+    function openProductModal(id) {
+      const d = ITEMS.find(x => x.id === id);
+      if (!d) return;
+      const price = d.isSTL ? d.personalPrice : d.price;
+      document.getElementById('product-modal-body').innerHTML = `
+        <div class="space-y-4">
+          <h2 class="font-display text-3xl font-bold text-white">${d.name}</h2>
+          <div class="aspect-video bg-obsidian rounded-2xl overflow-hidden"><img src="${d.image}" alt="${d.name}" class="w-full h-full object-contain" /></div>
+          <p class="text-sm text-[#D1D5DB]">${d.description}</p>
+          <button type="button" onclick="addToCart('${d.id}'); closeProductModal();" class="px-6 py-3 rounded-xl bg-saffron text-obsidian font-bold text-xs">Add to Bag — ${fmtINR(price)}</button>
+        </div>`;
+      const m = document.getElementById('product-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      lucide.createIcons();
+    }
+    const closeProductModal = () => { const m = document.getElementById('product-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    function addToCart(id) { cart.push(id); document.getElementById('cart-badge').textContent = cart.length; showToast('Added to Bag'); }
+    function openCartDrawer() {
+      const c = document.getElementById('cart-items-container');
+      c.innerHTML = cart.length ? cart.map(id => { const d = ITEMS.find(x => x.id === id); return `<div class="p-3 rounded-xl bg-charcoal text-xs text-white">${d ? d.name : id}</div>`; }).join('') : '<p class="text-xs text-[#9CA3AF]">Your bag is empty.</p>';
+      const dr = document.getElementById('cart-drawer'); dr.classList.remove('hidden'); dr.classList.add('flex');
+    }
+    const closeCartDrawer = () => { const dr = document.getElementById('cart-drawer'); dr.classList.add('hidden'); dr.classList.remove('flex'); };
+    const openCustomerModal = () => { const m = document.getElementById('customer-modal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+    const closeCustomerModal = () => { const m = document.getElementById('customer-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    const openAdminModal = () => { const m = document.getElementById('admin-modal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+    const closeAdminModal = () => { const m = document.getElementById('admin-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    function handleCustomImageUpload(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => { const img = document.getElementById('custom-preview-img'); img.src = ev.target.result; img.classList.remove('hidden'); document.getElementById('custom-preview-empty').classList.add('hidden'); document.getElementById('custom-file-name').textContent = f.name; }; r.readAsDataURL(f);
+    }
+    function submitCustomRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const wa = `${document.getElementById('cust-code').value}${document.getElementById('cust-wa').value.trim()}`;
+      const notes = document.getElementById('cust-notes').value.trim();
+      const url = `https://wa.me/919579128108?text=${encodeURIComponent(`Custom Request: ${name} (${wa}) - ${notes}`)}`;
+      const box = document.getElementById('custom-success-box'); box.classList.remove('hidden');
+      box.innerHTML = `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl bg-saffron text-obsidian font-bold text-xs">Open WhatsApp</a>`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hero = ITEMS[0];
+      document.getElementById('hero-artwork-slot').innerHTML = `<img src="${hero.image}" alt="${hero.name}" class="w-full h-full object-contain shader-dark-resin" />`;
+      ['gods', 'characters', 'gifts', 'keychains'].forEach(renderDept);
+      lucide.createIcons();
+    });
   </script>
 </body>
 </html>
